@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isShowcase, sleep } from "@/lib/showcase";
-import { fetchText } from "@/lib/crawl";
+import { fetchText, loadError } from "@/lib/crawl";
 import { addRun, getProject, updateProject } from "@/lib/db";
 import { describeError, isDemoMode } from "@/lib/llm";
 import { buildAudit } from "@/lib/seo";
@@ -18,7 +18,7 @@ export async function POST(_req: Request, ctx: { params: Promise<{ id: string }>
   }
   try {
     const page = await fetchText(project.url);
-    if (!page.ok) throw new Error(`Could not load ${project.url}`);
+    if (!page.ok || !page.body) throw loadError(project.url, page);
     const audit = await buildAudit(project.url, page.body, project.strategy);
     await updateProject(id, { audit });
     await addRun({ projectId: id, agent: "seo", status: "success", message: `Website audit score ${audit.score}/100.`, draftCount: 0, demo: isDemoMode() });

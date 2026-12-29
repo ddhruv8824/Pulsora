@@ -20,6 +20,8 @@ marketing work into an approval queue. Nothing is published without a human.
 
 ## Run it
 
+Needs Node.js 22 or newer.
+
 ```bash
 npm install
 cp .env.example .env.local   # add your ANTHROPIC_API_KEY
@@ -28,6 +30,21 @@ npm run dev                  # http://localhost:3000
 
 Without an API key the app runs in **demo mode**: the crawl and audit checks are real,
 while the strategy and drafts are sample output, so you can click through everything for free.
+
+Only public `http(s)` websites can be analysed. Addresses on localhost, private networks or cloud
+metadata services are refused, also when a public site redirects there. Pages over 3 MB, or with
+more than 20,000 HTML tags, are refused too.
+
+If a Reddit or Hacker News search fails, the agent still drafts original post ideas and the
+Activity list says that the search failed and why.
+
+## Check it
+
+```bash
+npm test                     # fast, offline, never calls the Claude API
+npm run typecheck
+npm run build
+```
 
 ## Investor demo (showcase mode)
 
@@ -40,6 +57,7 @@ PULSORA_SHOWCASE=1 npm run dev
 
 With `PULSORA_SHOWCASE=1`, entering any website plays the analysis steps (~15 s) and opens the
 pre-generated company, clearly labelled as demo data. "Run agent" hands out prepared drafts.
+The demo project cannot be deleted: the server refuses with a 403.
 
 ## Deploy on Render
 
@@ -63,9 +81,11 @@ lib/llm.ts           Claude client, structured output helper, demo-mode switch
 lib/strategy.ts      website → marketing strategy
 lib/seo.ts           SEO/GEO checks + AI fixes
 lib/agents/          the marketing agents
+lib/safe-fetch.ts    the only way to load a user-supplied website (blocks private addresses)
 lib/sources.ts       Reddit + Hacker News search
 lib/demo.ts          sample outputs for demo mode
 lib/db.ts            JSON-file storage
+tests/               test suite (npm test)
 ```
 
 ## Next steps (roadmap)

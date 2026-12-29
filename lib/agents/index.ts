@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { generateObject, isDemoMode } from "../llm";
 import { demoDrafts } from "../demo";
-import { findThreads, type Thread } from "../sources";
+import { findThreads, searchNotice } from "../sources";
 import type { AgentId, Draft, Project } from "../types";
 
 export type DraftInput = Pick<Draft, "channel" | "title" | "body" | "targetUrl" | "reason">;
@@ -101,14 +101,20 @@ async function runSocial(p: Project, channel: "X" | "LinkedIn"): Promise<DraftIn
   return out.posts.map((x) => ({ channel, title: x.title, body: x.body }));
 }
 
-async function runCommunity(p: Project, source: "reddit" | "hackernews"): Promise<DraftInput[]> {
-  const threads: Thread[] = await findThreads(source, p.strategy.keywords, p.strategy.subreddits);
+/** `notice` tells the user about a problem that did not stop the run, e.g. a failed search. */
+export type AgentResult = { drafts: DraftInput[]; demo: boolean; notice?: string };
+
+async function runCommunity(p: Project, source: "reddit" | "hackernews"): Promise<AgentResult> {
+  const search = await findThreads(source, p.strategy.keywords, p.strategy.subreddits);
+  const { threads } = search;
   const label = source === "reddit" ? "Reddit" : "Hacker News";
   const list = threads.length
     ? threads
         .map((t, i) => `[${i}] ${t.community} — "${t.title}" (${t.score} pts, ${t.comments} comments)\n${t.snippet}`)
         .join("\n\n")
-    : "(No live threads could be fetched right now.)";
+    : search.failures.length
+      ? "(The thread search failed. Return no replies, only original posts.)"
+      : "(No matching threads were found. Return no replies, only original posts.)";
 
   const out = await generateObject({
     schema: RepliesSchema,
@@ -132,7 +138,7 @@ Also suggest 2 original posts the company could make in relevant ${label === "Re
     body: x.body,
     reason: "Original post idea",
   }));
-  return [...replies, ...ideas];
+  return { drafts: [...replies, ...ideas], demo: false, notice: searchNotice(label, search) };
 }
 
 async function runGeo(p: Project): Promise<DraftInput[]> {
@@ -155,7 +161,7 @@ quotable answer for an FAQ page, plus a complete llms.txt file.`,
   ];
 }
 
-export async function runAgent(agent: AgentId, project: Project): Promise<{ drafts: DraftInput[]; demo: boolean }> {
+export async function runAgent(agent: AgentId, project: Project): Promise<AgentResult> {
   if (isDemoMode()) return { drafts: demoDrafts(agent, project), demo: true };
   switch (agent) {
     case "content":
@@ -165,9 +171,9 @@ export async function runAgent(agent: AgentId, project: Project): Promise<{ draf
     case "linkedin":
       return { drafts: await runSocial(project, "LinkedIn"), demo: false };
     case "reddit":
-      return { drafts: await runCommunity(project, "reddit"), demo: false };
+      return runCommunity(project, "reddit");
     case "hackernews":
-      return { drafts: await runCommunity(project, "hackernews"), demo: false };
+      return runCommunity(project, "hackernews");
     case "geo":
       return { drafts: await runGeo(project), demo: false };
   }

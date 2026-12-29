@@ -28,7 +28,8 @@ export function RunAgentButton({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Agent failed");
       setState("done");
-      setMsg(typeof data.count === "number" ? `${data.count} new draft(s) in the queue` : "Done");
+      const done = typeof data.count === "number" ? `${data.count} new draft(s) in the queue` : "Done";
+      setMsg(data.notice ? `${data.notice} ${done}` : done);
       router.refresh();
     } catch (err) {
       setState("error");

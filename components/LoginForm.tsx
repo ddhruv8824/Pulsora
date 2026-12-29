@@ -1,10 +1,9 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 export function LoginForm() {
-  const router = useRouter();
   const next = useSearchParams().get("next") || "/";
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -20,9 +19,10 @@ export function LoginForm() {
       body: JSON.stringify({ password }),
     });
     if (res.ok) {
-      // Only allow same-site relative paths.
-      router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/");
-      router.refresh();
+      // Full page load: the router may have cached the pre-login redirect back to /login.
+      // Only same-site targets are allowed.
+      const target = URL.canParse(next, location.origin) ? new URL(next, location.origin) : null;
+      location.assign(target?.origin === location.origin ? target.href : "/");
     } else {
       setError((await res.json().catch(() => ({}))).error || "Something went wrong.");
       setBusy(false);

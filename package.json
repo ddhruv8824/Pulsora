@@ -2,16 +2,20 @@
   "name": "pulsora",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
     "showcase": "tsx scripts/build-showcase.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",
-    "@vercel/blob": "^2.9.0",
+    "@vercel/blob": "^3.0.1",
     "cheerio": "^1.2.0",
     "next": "^16.4.6",
     "react": "^19.3.1",

@@ -56,7 +56,9 @@ async function main() {
     for (let i = 0; i <= RESERVE_BATCHES; i++) {
       console.log(`Agent ${agent} (${i + 1}/${RESERVE_BATCHES + 1})…`);
       try {
-        batches.push((await runAgent(agent, project)).drafts);
+        const { drafts, notice } = await runAgent(agent, project);
+        if (notice) console.warn(`  ⚠ ${notice}`);
+        batches.push(drafts);
       } catch (err) {
         console.warn(`  failed: ${err instanceof Error ? err.message : err}`);
       }

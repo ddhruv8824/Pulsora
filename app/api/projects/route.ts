@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { crawlSite } from "@/lib/crawl";
 import { addRun, createProject, listProjects } from "@/lib/db";
 import { describeError, isDemoMode } from "@/lib/llm";
+import { UrlNotAllowedError } from "@/lib/safe-fetch";
 import { buildAudit } from "@/lib/seo";
 import { buildStrategy } from "@/lib/strategy";
 import { buildDocuments } from "@/lib/documents";
@@ -39,6 +40,6 @@ export async function POST(req: Request) {
     await addRun({ projectId: project.id, agent: "seo", status: "success", message: `Website audit score ${audit.score}/100.`, draftCount: 0, demo });
     return NextResponse.json({ id: project.id });
   } catch (err) {
-    return NextResponse.json({ error: describeError(err) }, { status: 500 });
+    return NextResponse.json({ error: describeError(err) }, { status: err instanceof UrlNotAllowedError ? 400 : 500 });
   }
 }

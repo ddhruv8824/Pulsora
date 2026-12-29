@@ -1,12 +1,11 @@
-import * as cheerio from "cheerio";
 import { z } from "zod";
-import { fetchText } from "./crawl";
+import { fetchText, parseHtml } from "./crawl";
 import { generateObject, isDemoMode } from "./llm";
 import type { Audit, AuditCheck, AuditFix, Strategy } from "./types";
 
 /** Deterministic technical SEO + GEO (AI-search readiness) checks on the homepage. */
 export async function runChecks(url: string, html: string): Promise<AuditCheck[]> {
-  const $ = cheerio.load(html);
+  const $ = parseHtml(html);
   const origin = new URL(url).origin;
   const checks: AuditCheck[] = [];
   const add = (id: string, label: string, status: AuditCheck["status"], detail: string) =>
@@ -52,10 +51,12 @@ export async function runChecks(url: string, html: string): Promise<AuditCheck[]
   const kb = Math.round(html.length / 1024);
   add("size", "HTML size", kb < 200 ? "pass" : kb < 500 ? "warn" : "fail", `${kb} KB of HTML.`);
 
+  // Only their presence matters here, so the start of a very large sitemap is enough.
+  const small = { timeoutMs: 8000, maxBytes: 256 * 1024, truncate: true };
   const [robots, sitemap, llms] = await Promise.all([
-    fetchText(`${origin}/robots.txt`, 8000),
-    fetchText(`${origin}/sitemap.xml`, 8000),
-    fetchText(`${origin}/llms.txt`, 8000),
+    fetchText(`${origin}/robots.txt`, small),
+    fetchText(`${origin}/sitemap.xml`, small),
+    fetchText(`${origin}/llms.txt`, small),
   ]);
   add("robots", "robots.txt", robots.ok ? "pass" : "warn", robots.ok ? "Found." : "No robots.txt found.");
   add("sitemap", "sitemap.xml", sitemap.ok && sitemap.body.includes("<") ? "pass" : "warn",

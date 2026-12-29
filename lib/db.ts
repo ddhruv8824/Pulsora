@@ -111,11 +111,14 @@ export async function updateProject(id: string, patch: Partial<Project>): Promis
   });
 }
 
-export async function deleteProject(id: string): Promise<void> {
-  await mutate((db) => {
+/** Returns false, and deletes nothing, when the project is the shared showcase demo. */
+export async function deleteProject(id: string): Promise<boolean> {
+  return mutate((db) => {
+    if (db.projects.some((p) => p.id === id && p.showcase)) return false;
     db.projects = db.projects.filter((p) => p.id !== id);
     db.drafts = db.drafts.filter((d) => d.projectId !== id);
     db.runs = db.runs.filter((r) => r.projectId !== id);
+    return true;
   });
 }
 

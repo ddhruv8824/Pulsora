@@ -25,10 +25,11 @@ export async function POST(_req: Request, ctx: { params: Promise<{ id: string; a
   }
 
   try {
-    const { drafts, demo } = await runAgent(agent as AgentId, project);
+    const { drafts, demo, notice } = await runAgent(agent as AgentId, project);
     await addDrafts(drafts.map((d) => ({ ...d, projectId: id, agent: agent as AgentId })));
-    await addRun({ projectId: id, agent: agent as AgentId, status: "success", message: `Created ${drafts.length} draft(s) for review.`, draftCount: drafts.length, demo });
-    return NextResponse.json({ count: drafts.length });
+    const message = [notice, `Created ${drafts.length} draft(s) for review.`].filter(Boolean).join(" ");
+    await addRun({ projectId: id, agent: agent as AgentId, status: "success", message, draftCount: drafts.length, demo });
+    return NextResponse.json({ count: drafts.length, notice });
   } catch (err) {
     const message = describeError(err);
     await addRun({ projectId: id, agent: agent as AgentId, status: "error", message, draftCount: 0, demo: false });
