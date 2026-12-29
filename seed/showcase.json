@@ -189,11 +189,11 @@
       "firstWeekPlan": [
         {
           "day": "Day 1",
-          "task": "Fix the audit issues: one H1, a social preview image, alt text on 6 photos"
+          "task": "Tidy up the homepage: one main headline, a preview image, text on 6 photos"
         },
         {
           "day": "Day 2",
-          "task": "Publish llms.txt and the FAQ page"
+          "task": "Publish the FAQ page and tell Google what the app does"
         },
         {
           "day": "Day 3",
@@ -347,7 +347,195 @@
       ]
     },
     "demo": false,
-    "showcase": true
+    "showcase": true,
+    "metrics": {
+      "channels": {
+        "linkedin": {
+          "audience": {
+            "label": "Followers",
+            "value": 1840,
+            "change": 126
+          },
+          "weeklyViews": [
+            2100,
+            2300,
+            2250,
+            2600,
+            2900,
+            3100,
+            3600,
+            4200
+          ],
+          "visits": 312,
+          "lastPost": {
+            "title": "How-to: compare labour cost across locations",
+            "daysAgo": 1,
+            "views": 3120,
+            "reactionsLabel": "Likes",
+            "reactions": 148,
+            "comments": 37
+          }
+        },
+        "reddit": {
+          "audience": {
+            "label": "Followers",
+            "value": 312,
+            "change": 41
+          },
+          "weeklyViews": [
+            900,
+            1400,
+            1100,
+            1700,
+            1500,
+            2100,
+            2600,
+            3400
+          ],
+          "visits": 268,
+          "lastPost": {
+            "title": "Reply: “How far ahead do you publish the rota?”",
+            "daysAgo": 2,
+            "views": 2480,
+            "reactionsLabel": "Upvotes",
+            "reactions": 96,
+            "comments": 28
+          }
+        },
+        "content": {
+          "audience": {
+            "label": "Newsletter readers",
+            "value": 640,
+            "change": 58
+          },
+          "weeklyViews": [
+            1200,
+            1250,
+            1400,
+            1500,
+            1650,
+            1800,
+            1950,
+            2300
+          ],
+          "visits": 455,
+          "lastPost": {
+            "title": "Free weekly rota template for cafés",
+            "daysAgo": 4,
+            "views": 1410,
+            "reactionsLabel": "Downloads",
+            "reactions": 187,
+            "comments": 12
+          }
+        },
+        "hackernews": {
+          "audience": {
+            "label": "Points earned",
+            "value": 86,
+            "change": 4
+          },
+          "weeklyViews": [
+            0,
+            0,
+            300,
+            120,
+            60,
+            900,
+            240,
+            150
+          ],
+          "visits": 18,
+          "lastPost": {
+            "title": "Comment: scheduling is harder than it looks",
+            "daysAgo": 5,
+            "views": 140,
+            "reactionsLabel": "Upvotes",
+            "reactions": 4,
+            "comments": 3
+          }
+        },
+        "x": {
+          "audience": {
+            "label": "Followers",
+            "value": 925,
+            "change": 22
+          },
+          "weeklyViews": [
+            700,
+            820,
+            760,
+            900,
+            880,
+            1010,
+            960,
+            1180
+          ],
+          "visits": 74,
+          "lastPost": {
+            "title": "Sunday-night post",
+            "daysAgo": 2,
+            "views": 760,
+            "reactionsLabel": "Likes",
+            "reactions": 31,
+            "comments": 6
+          }
+        },
+        "geo": {
+          "audience": {
+            "label": "AI answers that mention you",
+            "value": 23,
+            "change": 6
+          },
+          "weeklyViews": [
+            120,
+            150,
+            180,
+            240,
+            310,
+            380,
+            460,
+            620
+          ],
+          "visits": 97,
+          "lastPost": {
+            "title": "Question: “best rota app for a small café”",
+            "daysAgo": 3,
+            "views": 290,
+            "reactionsLabel": "Times quoted",
+            "reactions": 9
+          }
+        }
+      },
+      "visitsLastWeek": 1010,
+      "signups": 41,
+      "signupsLastWeek": 33,
+      "goals": [
+        {
+          "label": "New cafés using the free plan",
+          "now": 84,
+          "target": 300
+        },
+        {
+          "label": "Helpful guides published",
+          "now": 5,
+          "target": 12
+        },
+        {
+          "label": "AI answers that mention you",
+          "now": 23,
+          "target": 40
+        }
+      ]
+    },
+    "doneTasks": [
+      "day:0",
+      "day:1",
+      "fix:0",
+      "fix:1",
+      "fix:2",
+      "fix:3",
+      "fix:4"
+    ]
   },
   "drafts": [
     {

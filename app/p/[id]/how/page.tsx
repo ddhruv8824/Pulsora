@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChannelIcon } from "@/components/ChannelIcon";
 import { AGENT_META } from "@/lib/agents";
 import { getProject, listDrafts } from "@/lib/db";
 import { DOC_KEYS, DOC_META } from "@/lib/types";
@@ -103,8 +104,13 @@ export default async function HowItWorks({ params }: { params: Promise<{ id: str
             const draft = drafts.find((d) => d.agent === a.id);
             return (
               <li key={a.id} className="rounded-lg border border-app p-3">
-                <div className="font-medium">{a.icon} {a.name}</div>
-                <div className="text-xs muted">{a.tagline}</div>
+                <div className="flex items-center gap-3">
+                  <ChannelIcon agent={a.id} />
+                  <div>
+                    <div className="font-medium">{a.name}</div>
+                    <div className="text-xs muted">{a.tagline}</div>
+                  </div>
+                </div>
                 {draft && (
                   <>
                     <div className="mt-3 font-medium">{draft.title}</div>

@@ -119,6 +119,24 @@ export const DocumentsSchema = z.object({
 });
 export type StrategyDocs = z.infer<typeof DocumentsSchema>;
 
+export type ChannelStats = {
+  /** Followers, or the closest thing this channel has. */
+  audience: { label: string; value: number; change: number };
+  /** Views per week, oldest first; the last entry is this week. */
+  weeklyViews: number[];
+  /** Visits to the website from this channel this week. */
+  visits: number;
+  lastPost: { title: string; daysAgo: number; views: number; reactionsLabel: string; reactions: number; comments?: number };
+};
+
+export type Metrics = {
+  channels: Partial<Record<AgentId, ChannelStats>>;
+  visitsLastWeek: number;
+  signups: number;
+  signupsLastWeek: number;
+  goals: { label: string; now: number; target: number }[];
+};
+
 export type Project = {
   id: string;
   url: string;
@@ -130,6 +148,10 @@ export type Project = {
   demo: boolean;
   /** Pre-generated showcase project (investor demo). */
   showcase?: boolean;
+  /** Results per channel. Only the sample company has them until real accounts can be connected. */
+  metrics?: Metrics;
+  /** To-dos the user ticked off on the home screen, e.g. "day:2" or "fix:0". */
+  doneTasks?: string[];
 };
 
 export type DB = {

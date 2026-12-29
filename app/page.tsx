@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ChannelIcon } from "@/components/ChannelIcon";
 import { Logo } from "@/components/Logo";
 import { OnboardForm } from "@/components/OnboardForm";
 import { AGENT_META } from "@/lib/agents";
@@ -26,7 +27,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       </nav>
 
       <section className="mx-auto mt-16 max-w-2xl text-center">
-        <span className="chip"><span className="rounded bg-black px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">MVP</span> Your AI Chief Marketing Officer</span>
+        <span className="chip"><span className="rounded bg-brand-600 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">MVP</span> Your AI Chief Marketing Officer</span>
         <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
           Meet Pulsora,<br />your AI CMO.
         </h1>
@@ -43,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ s
       <section className="mt-4 grid gap-3 sm:grid-cols-3">
         {Object.values(AGENT_META).map((a) => (
           <div key={a.id} className="panel flex items-center gap-3 p-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--bg)] border border-app font-bold">{a.icon}</span>
+            <ChannelIcon agent={a.id} />
             <div>
               <div className="font-semibold">{a.name}</div>
               <div className="text-sm muted">{a.tagline}</div>

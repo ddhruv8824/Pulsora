@@ -18,6 +18,11 @@ marketing work into an approval queue. Nothing is published without a human.
 | **GEO agent** | Questions buyers ask AI assistants, quotable FAQ answers, and an `llms.txt` file |
 | **Approval queue** | Approve / edit / reject / copy / mark as posted |
 
+The home screen shows what needs attention today, a box per channel (followers, views, last post),
+a journey map, where website visitors come from, and progress towards the goals. Followers, views
+and visits are sample numbers in the demo. Real projects show "No numbers yet", because connecting
+social accounts is not built.
+
 ## Run it
 
 Needs Node.js 22 or newer.

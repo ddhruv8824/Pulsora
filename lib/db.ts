@@ -118,6 +118,17 @@ export async function updateProject(id: string, patch: Partial<Project>): Promis
   });
 }
 
+export async function setTaskDone(id: string, task: string, done: boolean): Promise<void> {
+  await mutate((db) => {
+    const p = db.projects.find((x) => x.id === id);
+    if (!p) return;
+    const tasks = new Set(p.doneTasks);
+    if (done) tasks.add(task);
+    else tasks.delete(task);
+    p.doneTasks = [...tasks];
+  });
+}
+
 /** Returns false, and deletes nothing, when the project is the shared showcase demo. */
 export async function deleteProject(id: string): Promise<boolean> {
   return mutate((db) => {
