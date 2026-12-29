@@ -15,9 +15,10 @@ const STEPS = [
 // Showcase mode: how long each step is shown before ticking off.
 const STEP_MS = 2200;
 
-export function OnboardForm() {
+/** `sampleUrl` is the example company of the public demo. */
+export function OnboardForm({ sampleUrl = "" }: { sampleUrl?: string }) {
   const router = useRouter();
-  const [url, setUrl] = useState("");
+  const [url, setUrl] = useState(sampleUrl);
   const [notes, setNotes] = useState("");
   const [showNotes, setShowNotes] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -72,7 +73,12 @@ export function OnboardForm() {
           {loading ? "Working…" : "Hire my AI CMO →"}
         </button>
       </div>
-      {!showNotes && !loading && (
+      {sampleUrl && !loading && (
+        <p className="mt-3 text-sm muted">
+          This demo uses a prepared sample company. Press the button to watch each step the AI takes.
+        </p>
+      )}
+      {!sampleUrl && !showNotes && !loading && (
         <button type="button" className="mt-3 text-sm muted underline" onClick={() => setShowNotes(true)}>
           + Add notes about your goals (optional)
         </button>

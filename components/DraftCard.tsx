@@ -23,12 +23,16 @@ export function DraftCard({ draft }: { draft: Draft }) {
 
   async function patch(data: Partial<Pick<Draft, "status" | "title" | "body">>) {
     setBusy(true);
-    await fetch(`/api/drafts/${draft.id}`, {
+    const res = await fetch(`/api/drafts/${draft.id}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(data),
     });
     setBusy(false);
+    if (!res.ok) {
+      alert((await res.json().catch(() => ({}))).error || "Could not save the draft.");
+      return;
+    }
     setEditing(false);
     router.refresh();
   }

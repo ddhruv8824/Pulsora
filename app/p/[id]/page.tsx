@@ -27,6 +27,28 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
         <p className="muted">{s.oneLiner}</p>
       </header>
 
+      {project.showcase && (
+        <section className="panel p-5">
+          <div className="label">Start here</div>
+          <h2 className="mt-1 font-semibold">See what Pulsora does in 3 steps</h2>
+          <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+            {[
+              { href: `/p/${id}/how`, title: "1. See how the AI works", text: "From website to strategy to drafts, with this company's data." },
+              { href: `/p/${id}/agents`, title: "2. Run an agent", text: "Watch it work and add new drafts to the queue." },
+              { href: `/p/${id}/queue`, title: "3. Approve the work", text: "Edit, approve or reject. Nothing goes out without you." },
+            ].map((x) => (
+              <li key={x.href}>
+                <Link href={x.href} className="block h-full rounded-lg border border-app p-3 hover:border-black">
+                  <div className="text-sm font-medium">{x.title}</div>
+                  <div className="mt-1 text-sm muted">{x.text}</div>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link href="/?start=1" className="mt-3 inline-block text-sm underline">Replay the first analysis from the beginning →</Link>
+        </section>
+      )}
+
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map((st) => (
           <Link key={st.label} href={st.href} className="panel p-4 hover:border-brand-500">

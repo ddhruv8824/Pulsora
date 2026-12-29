@@ -55,16 +55,23 @@ ANTHROPIC_API_KEY=sk-ant-... npm run showcase -- https://company.com   # writes 
 PULSORA_SHOWCASE=1 npm run dev
 ```
 
-With `PULSORA_SHOWCASE=1`, entering any website plays the analysis steps (~15 s) and opens the
-pre-generated company, clearly labelled as demo data. "Run agent" hands out prepared drafts.
+With `PULSORA_SHOWCASE=1` the demo is open to everyone, without a password. It starts on the
+dashboard of the pre-generated company, clearly labelled as demo data, with a "How it works" page
+and a queue that already has pending, approved, posted and rejected drafts. `/?start=1` replays
+the analysis steps (~15 s). "Run agent" hands out prepared drafts.
 The demo project cannot be deleted: the server refuses with a 403.
+
+Each visitor gets a private copy of the sample data (a random cookie, kept in memory), so nobody
+sees another visitor's edits. "Start over" resets it; a server restart does too.
 
 ## Deploy on Render
 
 1. Render dashboard → **New → Blueprint** → pick this repo. `render.yaml` creates a free
    Node web service in showcase mode (no API key or disk needed; see the file for the paid setup).
-2. When asked, fill in `DEMO_PASSWORD` (investors must enter it).
-3. Deploy. Every push to `main` redeploys automatically.
+2. Deploy. Every push to `main` redeploys automatically.
+
+Going live with real AI calls: set `PULSORA_SHOWCASE=0`, add `ANTHROPIC_API_KEY` **and** set
+`DEMO_PASSWORD`, otherwise anyone with the link can spend your Claude credit.
 
 ## Tech
 
@@ -82,6 +89,7 @@ lib/strategy.ts      website → marketing strategy
 lib/seo.ts           SEO/GEO checks + AI fixes
 lib/agents/          the marketing agents
 lib/safe-fetch.ts    the only way to load a user-supplied website (blocks private addresses)
+lib/sandbox.ts       showcase mode: a private copy of the sample data per visitor
 lib/sources.ts       Reddit + Hacker News search
 lib/demo.ts          sample outputs for demo mode
 lib/db.ts            JSON-file storage

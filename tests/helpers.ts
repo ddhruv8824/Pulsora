@@ -11,3 +11,13 @@ export function isolate(env: Record<string, string> = {}) {
 }
 
 export const params = <T>(p: T) => ({ params: Promise.resolve(p) });
+
+let visitor: string | undefined;
+/** Stand in for next/headers, which only works inside a running server. Call before importing the app. */
+export function fakeCookies() {
+  const file = require.resolve("next/headers");
+  const cookies = async () => ({ get: (name: string) => (name === "pulsora_visitor" && visitor ? { value: visitor } : undefined) });
+  require.cache[file] = { id: file, filename: file, loaded: true, exports: { cookies } } as unknown as NodeJS.Module;
+}
+/** The following calls are made by this visitor. */
+export const asVisitor = (id?: string) => { visitor = id; };

@@ -2,10 +2,11 @@
 #
 # Free plan, investor-demo ("showcase") mode: the app serves the pre-generated
 # analysis in seed/showcase.json, so it needs no API key and no disk, and the
-# demo survives the free plan's sleep/restart cycles.
+# demo survives the free plan's sleep/restart cycles. It is open to everyone, no password.
 #
 # For live AI analysis later: set plan to starter, add the disk below, set
-# PULSORA_SHOWCASE to "0" and add ANTHROPIC_API_KEY.
+# PULSORA_SHOWCASE to "0" and add ANTHROPIC_API_KEY. Also set DEMO_PASSWORD, or
+# anyone with the link can spend your Claude API credit.
 #    disk: { name: pulsora-data, mountPath: /var/data, sizeGB: 1 }
 #    env:  DATA_DIR=/var/data
 services:
@@ -22,5 +23,3 @@ services:
         value: "22"
       - key: PULSORA_SHOWCASE
         value: "1"
-      - key: DEMO_PASSWORD
-        sync: false          # the password you share with investors

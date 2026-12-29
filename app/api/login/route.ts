@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { ACCESS_COOKIE, accessToken } from "@/lib/access";
+import { ACCESS_COOKIE, accessToken, requiredPassword } from "@/lib/access";
 
 export async function POST(req: Request) {
-  const expected = process.env.DEMO_PASSWORD;
+  const expected = requiredPassword();
   const { password } = (await req.json().catch(() => ({}))) as { password?: string };
   if (!expected) return NextResponse.json({ ok: true });
   if (!password || password !== expected) {

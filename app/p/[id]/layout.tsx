@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteProjectButton } from "@/components/DeleteProjectButton";
+import { ResetDemoButton } from "@/components/ResetDemoButton";
 import { Logo } from "@/components/Logo";
 import { getProject, listDrafts } from "@/lib/db";
 import { isDemoMode } from "@/lib/llm";
@@ -21,6 +22,7 @@ export default async function ProjectLayout({
 
   const nav = [
     { href: `/p/${id}`, label: "Overview" },
+    ...(project.showcase ? [{ href: `/p/${id}/how`, label: "How it works" }] : []),
     { href: `/p/${id}/documents`, label: "Documents" },
     { href: `/p/${id}/agents`, label: "Agents" },
     { href: `/p/${id}/queue`, label: "Approval queue", badge: pending },
@@ -54,6 +56,7 @@ export default async function ProjectLayout({
         {project.showcase && (
           <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
             <b>Demo data.</b> This is a pre-generated analysis of {project.strategy.companyName}, prepared in advance for this demo. Agent runs replay prepared drafts.
+            Try anything: your changes are visible only to you. <ResetDemoButton id={id} />
           </div>
         )}
         {children}

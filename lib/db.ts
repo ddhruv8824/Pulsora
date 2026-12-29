@@ -2,7 +2,8 @@ import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
 import { BlobError, BlobPreconditionFailedError, get, put } from "@vercel/blob";
-import { initialDb } from "./showcase";
+import { readSandbox, writeSandbox } from "./sandbox";
+import { initialDb, isShowcase } from "./showcase";
 import type { AgentRun, DB, Draft, Project } from "./types";
 
 // Storage: one JSON document holding every project, draft and run.
@@ -10,6 +11,7 @@ import type { AgentRun, DB, Draft, Project } from "./types";
 // - Online (Vercel) it lives in a private Vercel Blob, because serverless
 //   instances have no shared disk. Reads bypass the CDN cache and writes are
 //   conditional on the ETag, so concurrent updates retry instead of clobbering.
+// - In showcase mode every visitor has a private in-memory copy (lib/sandbox.ts).
 // Swap this module for Postgres when moving beyond the MVP.
 
 // DATA_DIR points at a persistent disk in production (e.g. Render: /var/data).
@@ -21,6 +23,7 @@ type Snapshot = { db: DB; etag?: string };
 const useBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 async function readSnapshot(): Promise<Snapshot> {
+  if (isShowcase()) return { db: await readSandbox() };
   if (useBlob()) {
     const res = await get(BLOB_PATH, { access: "private", useCache: false });
     if (!res || res.statusCode !== 200) return { db: await initialDb() };
@@ -35,6 +38,10 @@ async function readSnapshot(): Promise<Snapshot> {
 
 /** Returns false when someone else wrote first (caller re-reads and retries). */
 async function writeSnapshot(db: DB, etag?: string): Promise<boolean> {
+  if (isShowcase()) {
+    await writeSandbox(db);
+    return true;
+  }
   const body = JSON.stringify(db, null, 2);
   if (useBlob()) {
     try {

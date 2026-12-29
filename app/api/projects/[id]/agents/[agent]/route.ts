@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { runAgent } from "@/lib/agents";
 import { addDrafts, addRun, getProject, listRuns } from "@/lib/db";
-import { isShowcase, loadSeed, sleep } from "@/lib/showcase";
+import { SandboxFullError } from "@/lib/sandbox";
+import { isSeedRun, isShowcase, loadSeed, sleep } from "@/lib/showcase";
 import { describeError } from "@/lib/llm";
 import { AGENTS, type AgentId } from "@/lib/types";
 
@@ -17,9 +18,14 @@ export async function POST(_req: Request, ctx: { params: Promise<{ id: string; a
     // Pre-generated batches, handed out one per click after a realistic pause.
     await sleep(3500 + Math.random() * 2500);
     const batches = (await loadSeed())?.reserve[agent as AgentId] ?? [];
-    const done = (await listRuns(id)).filter((r) => r.agent === agent && r.status === "success").length;
+    const done = (await listRuns(id)).filter((r) => r.agent === agent && r.status === "success" && !isSeedRun(r)).length;
     const batch = batches.length ? batches[done % batches.length] : [];
-    await addDrafts(batch.map((d) => ({ ...d, projectId: id, agent: agent as AgentId })));
+    try {
+      await addDrafts(batch.map((d) => ({ ...d, projectId: id, agent: agent as AgentId })));
+    } catch (err) {
+      if (err instanceof SandboxFullError) return NextResponse.json({ error: err.message }, { status: 409 });
+      throw err;
+    }
     await addRun({ projectId: id, agent: agent as AgentId, status: "success", message: `Created ${batch.length} draft(s) for review.`, draftCount: batch.length, demo: false });
     return NextResponse.json({ count: batch.length });
   }

@@ -1,14 +1,19 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { OnboardForm } from "@/components/OnboardForm";
 import { AGENT_META } from "@/lib/agents";
 import { listProjects } from "@/lib/db";
 import { isDemoMode } from "@/lib/llm";
-import { isShowcase } from "@/lib/showcase";
+import { isShowcase, loadSeed } from "@/lib/showcase";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ start?: string }> }) {
+  // The public demo opens on the finished sample; /?start=1 replays how the AI builds it.
+  const sample = isShowcase() ? (await loadSeed())?.project : undefined;
+  if (sample && !(await searchParams).start) redirect(`/p/${sample.id}`);
+
   const projects = await listProjects();
   const demo = isDemoMode() && !isShowcase();
 
@@ -16,6 +21,7 @@ export default async function Home() {
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <nav className="flex items-center justify-between">
         <Logo />
+        {sample && <Link href={`/p/${sample.id}`} className="btn btn-ghost">Skip to the finished demo →</Link>}
         {demo && <span className="chip">Demo mode — no API key set</span>}
       </nav>
 
@@ -29,7 +35,7 @@ export default async function Home() {
           You just approve.
         </p>
         <div className="mt-8 text-left">
-          <OnboardForm />
+          <OnboardForm sampleUrl={sample?.url} />
         </div>
       </section>
 

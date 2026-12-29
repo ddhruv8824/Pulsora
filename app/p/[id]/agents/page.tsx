@@ -1,6 +1,6 @@
 import { RunAgentButton } from "@/components/RunAgentButton";
 import { AGENT_META } from "@/lib/agents";
-import { listDrafts, listRuns } from "@/lib/db";
+import { getProject, listDrafts, listRuns } from "@/lib/db";
 
 const HOW: Record<string, string> = {
   content: "Picks a high-intent keyword from your strategy and writes a full SEO article with meta description.",
@@ -11,9 +11,18 @@ const HOW: Record<string, string> = {
   geo: "Generates the questions buyers ask AI assistants, quotable FAQ answers, and an llms.txt file.",
 };
 
+const WORK: Record<string, string> = {
+  content: "Choosing a keyword buyers search for…",
+  x: "Finding angles in your content pillars…",
+  linkedin: "Turning your strategy into stories…",
+  reddit: "Picking Reddit threads worth answering…",
+  hackernews: "Picking Hacker News discussions worth joining…",
+  geo: "Listing questions buyers ask AI assistants…",
+};
+
 export default async function Agents({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [drafts, runs] = await Promise.all([listDrafts(id), listRuns(id)]);
+  const [project, drafts, runs] = await Promise.all([getProject(id), listDrafts(id), listRuns(id)]);
 
   return (
     <div className="space-y-6">
@@ -39,7 +48,11 @@ export default async function Agents({ params }: { params: Promise<{ id: string 
                 {n} draft(s) so far{last ? ` · last run ${new Date(last.createdAt).toLocaleString()}` : ""}
               </div>
               <div className="mt-4">
-                <RunAgentButton projectId={id} agent={a.id} />
+                <RunAgentButton
+                  projectId={id}
+                  agent={a.id}
+                  steps={project?.showcase ? ["Reading strategy and brand voice…", WORK[a.id], "Writing drafts…"] : undefined}
+                />
               </div>
             </div>
           );
