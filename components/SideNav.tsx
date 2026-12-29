@@ -18,7 +18,7 @@ type Item = { href: string; label: string; icon: keyof typeof ICONS; badge?: num
 export function SideNav({ items }: { items: Item[] }) {
   const path = usePathname();
   return (
-    <nav className="mt-4 flex gap-1 overflow-x-auto md:mt-6 md:flex-col">
+    <nav className="flex min-w-0 flex-1 justify-between gap-0.5 overflow-x-auto md:mt-3 md:flex-col md:justify-start md:gap-1">
       {items.map((n) => {
         const active = path === n.href;
         return (
@@ -26,11 +26,11 @@ export function SideNav({ items }: { items: Item[] }) {
             key={n.href}
             href={n.href}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium ${active ? "bg-brand-50 text-brand-700" : "hover:bg-[var(--bg)]"}`}
+            className={`relative flex flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold md:px-1 md:py-2 md:text-[11px] ${active ? "bg-brand-600 text-white" : "muted hover:bg-[var(--bg)]"}`}
           >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[n.icon]} /></svg>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[n.icon]} /></svg>
             {n.label}
-            {!!n.badge && <span className="ml-auto rounded-full bg-brand-600 px-2 text-xs text-white">{n.badge}</span>}
+            {!!n.badge && <span className="absolute right-0.5 top-0.5 rounded-full bg-[#ffc84a] px-1.5 text-[10px] font-bold text-ink md:right-2">{n.badge}</span>}
           </Link>
         );
       })}

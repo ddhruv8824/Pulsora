@@ -19,12 +19,12 @@ const GLYPH: Record<AgentId, React.ReactNode> = {
   geo: <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" />,
 };
 
-export function ChannelIcon({ agent }: { agent: AgentId }) {
+export function ChannelIcon({ agent, small }: { agent: AgentId; small?: boolean }) {
   const glyph = GLYPH[agent];
   return (
     <span
       aria-hidden="true"
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-lg font-bold"
+      className={`grid shrink-0 place-items-center font-bold ${small ? "h-7 w-7 rounded-lg text-sm [&_svg]:h-4" : "h-11 w-11 rounded-xl text-lg"}`}
       style={{ background: CHANNELS.find((c) => c.id === agent)!.color, color: ["linkedin", "geo"].includes(agent) ? "#fff" : "#14192b" }}
     >
       {typeof glyph === "string" ? glyph : (

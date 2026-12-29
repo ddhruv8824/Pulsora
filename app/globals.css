@@ -7,7 +7,7 @@
   --color-brand-600: #1b64be;
   --color-brand-700: #0f4a96;
   --color-ink: #10214b;
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -65,6 +65,14 @@ body {
 }
 
 :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+
+/* Small laptop windows: tighter home screen, no charts inside the boxes. */
+@custom-variant short (@media (min-width: 768px) and (max-height: 700px));
+@custom-variant tall (@media (min-width: 768px) and (min-height: 760px));
+
+/* The home screen fills the window and brings its own header. */
+main:has(.one-screen) { padding: 0; }
+main:has(.one-screen) > .page-note { display: none; }
 
 /* Home screen: hovering one channel in the flow map fades the others. */
 .flow path { opacity: .55; transition: opacity .15s; }

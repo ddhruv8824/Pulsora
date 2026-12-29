@@ -12,7 +12,7 @@ export function WeekBars({ values, color, name }: { values: number[]; color: str
   const shown = active ?? n - 1;
 
   return (
-    <div>
+    <div className="flex max-h-52 flex-1 flex-col">
       <div className="flex justify-between text-xs">
         <span className="muted">{label(shown, n)}</span>
         <span><b>{values[shown].toLocaleString("en")}</b> <span className="muted">views</span></span>
@@ -21,7 +21,7 @@ export function WeekBars({ values, color, name }: { values: number[]; color: str
         role="img"
         tabIndex={0}
         aria-label={`${name}: views per week, oldest first: ${values.join(", ")}`}
-        className="mt-1 flex h-14 items-end gap-0.5 border-b border-[#c2c9d6]"
+        className="mt-1 flex min-h-14 flex-1 items-stretch gap-0.5 border-b border-[#c2c9d6]"
         onPointerLeave={() => setActive(null)}
         onBlur={() => setActive(null)}
         onKeyDown={(e) => {
@@ -30,7 +30,7 @@ export function WeekBars({ values, color, name }: { values: number[]; color: str
         }}
       >
         {values.map((v, i) => (
-          <div key={i} className="flex h-full flex-1 items-end justify-center" onPointerEnter={() => setActive(i)}>
+          <div key={i} className="flex flex-1 items-end justify-center" onPointerEnter={() => setActive(i)}>
             <div className="w-full max-w-6 rounded-t transition-opacity" style={{ height: `${v ? Math.max((v / max) * 100, 4) : 0}%`, background: color, opacity: i === shown ? 1 : 0.35 }} />
           </div>
         ))}
