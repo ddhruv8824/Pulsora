@@ -51,3 +51,12 @@ test("the sample queue has every status and every agent has history", async () =
   for (const s of ["pending", "approved", "posted", "rejected"]) assert.ok(drafts.some((d) => d.status === s), s);
   for (const a of AGENTS) assert.ok(runs.some((r) => r.agent === a) && drafts.some((d) => d.agent === a), a);
 });
+
+test("the public sample is a made-up company with a consistent audit", async () => {
+  const { loadSeed, isFictional } = await import("../lib/showcase");
+  const { scoreChecks } = await import("../lib/seo");
+  const seed = (await loadSeed())!;
+  assert.ok(isFictional(seed.project.url));
+  assert.equal(seed.project.audit!.score, scoreChecks(seed.project.audit!.checks));
+  for (const page of seed.project.site.pages) assert.ok(isFictional(page.url));
+});

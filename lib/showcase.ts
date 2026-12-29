@@ -4,7 +4,7 @@ import type { DraftInput } from "./agents";
 import type { AgentId, AgentRun, DB, DraftStatus, Project } from "./types";
 
 // Showcase mode (PULSORA_SHOWCASE=1): the app serves a pre-generated analysis of
-// one real company from seed/showcase.json instead of calling the AI live.
+// one sample company from seed/showcase.json instead of calling the AI live.
 // The seed ships with the code, so the demo survives restarts on free hosting.
 
 export type ShowcaseSeed = {
@@ -36,6 +36,9 @@ const SAMPLE_STATUSES: DraftStatus[] = [
   "pending", "posted", "rejected", "pending", "approved", "posted", "pending", "approved", "pending", "approved", "pending",
 ];
 const SEED_RUN = "seedrun";
+
+/** Made-up companies use the reserved .example ending, so their address never leads to a real site. */
+export const isFictional = (url: string) => new URL(url).hostname.endsWith(".example");
 
 /** True for the sample history, false for runs the visitor started. */
 export const isSeedRun = (run: AgentRun) => run.id.startsWith(SEED_RUN);

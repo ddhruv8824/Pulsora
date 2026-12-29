@@ -48,7 +48,9 @@ npm run build
 
 ## Investor demo (showcase mode)
 
-Generate the demo data once with the real pipeline, then serve it without live AI calls:
+The included `seed/showcase.json` shows **Kettleshift**, a made-up café software company with
+hand-prepared sample data. To show a real company instead (ask them first, the demo is public),
+generate the data once with the real pipeline, then serve it without live AI calls:
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-... npm run showcase -- https://company.com   # writes seed/showcase.json
